@@ -1,0 +1,15 @@
+# minibrick-cores
+
+Builds the libretro cores used by MiniBrick into one Android AAR (`dev.abhinandv:minibrick-cores`, arm64-v8a only).
+
+| Core | System | Licence |
+|---|---|---|
+| [SameBoy](https://github.com/libretro/SameBoy) | GB / GBC | MIT |
+| [bsnes](https://github.com/libretro/bsnes-libretro) | SNES | GPL-3.0-or-later |
+
+```sh
+git submodule update --init --depth 1
+ANDROID_NDK_HOME=~/Library/Android/sdk/ndk/29.0.14206865 ./build.sh   # builds and installs into ~/.m2
+```
+
+Each core keeps its own licence; the texts ship inside the AAR under `assets/licenses/`.

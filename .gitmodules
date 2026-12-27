@@ -1,0 +1,7 @@
+[submodule "cores/sameboy"]
+	path = cores/sameboy
+	url = https://github.com/libretro/SameBoy
+	branch = buildbot
+[submodule "cores/bsnes"]
+	path = cores/bsnes
+	url = https://github.com/libretro/bsnes-libretro

@@ -1,0 +1,52 @@
+name: build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+env:
+  NDK_VERSION: 29.0.14206865
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - { name: sameboy, path: cores/sameboy }
+          - { name: bsnes, path: cores/bsnes }
+    steps:
+      - uses: actions/checkout@v4
+      - id: pin
+        run: echo "sha=$(git rev-parse "HEAD:${{ matrix.path }}")" >> "$GITHUB_OUTPUT"
+      # A core is rebuilt only when its pinned commit, the build script or the NDK changes.
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: out/jni
+          key: ${{ matrix.name }}-${{ steps.pin.outputs.sha }}-${{ env.NDK_VERSION }}-${{ hashFiles('build.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git submodule update --init --depth 1 "${{ matrix.path }}"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" ./build.sh core "${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-${{ matrix.name }}
+          path: out/jni
+  aar:
+    needs: core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: core-*
+          path: out/jni
+          merge-multiple: true
+      - run: ./build.sh aar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minibrick-cores-m2
+          path: out/m2
