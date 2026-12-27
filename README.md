@@ -12,4 +12,4 @@ git submodule update --init --depth 1
 ANDROID_NDK_HOME=~/Library/Android/sdk/ndk/29.0.14206865 ./build.sh   # builds and installs into ~/.m2
 ```
 
-Each core keeps its own licence; the texts ship inside the AAR under `assets/licenses/`.
+The build files in this repo are [MIT](LICENSE). Each core keeps its own licence; the texts ship inside the AAR under `assets/licenses/`.
