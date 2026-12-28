@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: ./build.sh core <name>   build one core into out/jni
+# Usage: ./build.sh core <name>   patch and build one core into out/jni
 #        ./build.sh aar           package out/jni as an AAR, laid out as a Maven repo in out/m2
 #        ./build.sh               all cores, the AAR, and install it into ~/.m2
 # Needs ANDROID_NDK_HOME.
@@ -19,6 +19,10 @@ esac; }
 core() {
   local dir jobs so=out/jni/$ABI/lib$1_libretro_android.so
   dir=$(core_dir "$1")
+  local patch=$PWD/patches/$1.patch
+  if [ -f "$patch" ] && ! git -C "cores/$1" apply --reverse --check "$patch" 2>/dev/null; then
+    git -C "cores/$1" apply "$patch"
+  fi
   jobs=$(getconf _NPROCESSORS_ONLN)
   # Reproducible across checkouts: no local paths, and no build ID (it hashes debug info that has paths).
   "$ANDROID_NDK_HOME/ndk-build" -C "$dir" -j"$jobs" \

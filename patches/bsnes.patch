@@ -1,0 +1,18 @@
+diff --git a/bsnes/target-libretro/libretro.cpp b/bsnes/target-libretro/libretro.cpp
+index 614c314..baa9ddb 100644
+--- a/bsnes/target-libretro/libretro.cpp
++++ b/bsnes/target-libretro/libretro.cpp
+@@ -1028,6 +1028,13 @@ bool retro_load_game_special(unsigned game_type,
+ 	return true;
+ }
+ 
++// MiniBrick: write battery saves and the clock to the save directory now, not only on unload.
++// Only call this between retro_run() calls.
++extern "C" RETRO_API void retro_minibrick_save()
++{
++	program->save();
++}
++
+ void retro_unload_game()
+ {
+ 	program->save();

@@ -19,12 +19,12 @@ jobs:
       - uses: actions/checkout@v4
       - id: pin
         run: echo "sha=$(git rev-parse "HEAD:${{ matrix.path }}")" >> "$GITHUB_OUTPUT"
-      # A core is rebuilt only when its pinned commit, the build script or the NDK changes.
+      # A core is rebuilt only when its pinned commit, its patch, the build script or the NDK changes.
       - id: cache
         uses: actions/cache@v4
         with:
           path: out/jni
-          key: ${{ matrix.name }}-${{ steps.pin.outputs.sha }}-${{ env.NDK_VERSION }}-${{ hashFiles('build.sh') }}
+          key: ${{ matrix.name }}-${{ steps.pin.outputs.sha }}-${{ env.NDK_VERSION }}-${{ hashFiles('build.sh', format('patches/{0}.patch', matrix.name)) }}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: |
           git submodule update --init --depth 1 "${{ matrix.path }}"
