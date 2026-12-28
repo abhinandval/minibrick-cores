@@ -13,6 +13,7 @@ jobs:
       matrix:
         include:
           - { name: sameboy, path: cores/sameboy }
+          - { name: fceumm, path: cores/fceumm }
           - { name: bsnes, path: cores/bsnes }
     steps:
       - uses: actions/checkout@v4

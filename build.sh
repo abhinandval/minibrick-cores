@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Usage: ./build.sh core <name>   build one core into out/jni
 #        ./build.sh aar           package out/jni as an AAR, laid out as a Maven repo in out/m2
-#        ./build.sh               both cores, the AAR, and install it into ~/.m2
+#        ./build.sh               all cores, the AAR, and install it into ~/.m2
 # Needs ANDROID_NDK_HOME.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=0.1.0
+VERSION=0.2.0
 ABI=arm64-v8a
-CORES=(sameboy bsnes)
+CORES=(sameboy fceumm bsnes)
 core_dir() { case $1 in
   sameboy) echo "$PWD/cores/sameboy/libretro" ;;
+  fceumm) echo "$PWD/cores/fceumm" ;;
   bsnes) echo "$PWD/cores/bsnes/bsnes/target-libretro" ;;
   *) echo "unknown core: $1" >&2; exit 1 ;;
 esac; }
@@ -40,6 +41,7 @@ aar() {
   for c in "${CORES[@]}"; do test -f "out/jni/$ABI/lib${c}_libretro_android.so"; done
   cp -R out/jni "$stage/jni"
   cp cores/sameboy/LICENSE "$stage/assets/licenses/sameboy.txt"
+  cp cores/fceumm/Copying "$stage/assets/licenses/fceumm.txt"
   cat cores/bsnes/LICENSE.txt cores/bsnes/GPLv3.txt > "$stage/assets/licenses/bsnes.txt"
   echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.abhinandv.minibrick.cores"><uses-sdk android:minSdkVersion="29"/></manifest>' > "$stage/AndroidManifest.xml"
   : > "$stage/R.txt"

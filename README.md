@@ -5,6 +5,7 @@ Builds the libretro cores used by MiniBrick into one Android AAR (`dev.abhinandv
 | Core | System | Licence |
 |---|---|---|
 | [SameBoy](https://github.com/libretro/SameBoy) | GB / GBC | MIT |
+| [FCEUmm](https://github.com/libretro/libretro-fceumm) | NES | GPL-2.0 |
 | [bsnes](https://github.com/libretro/bsnes-libretro) | SNES | GPL-3.0-or-later |
 
 ```sh

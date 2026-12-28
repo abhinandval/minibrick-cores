@@ -5,3 +5,6 @@
 [submodule "cores/bsnes"]
 	path = cores/bsnes
 	url = https://github.com/libretro/bsnes-libretro
+[submodule "cores/fceumm"]
+	path = cores/fceumm
+	url = https://github.com/libretro/libretro-fceumm
